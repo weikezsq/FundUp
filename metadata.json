@@ -1,0 +1,5 @@
+{
+  "name": "FundUp",
+  "description": "A high-performance, mobile-first crypto exchange UI inspired by OKX/Binance. Features virtualized lists, real-time simulated updates, and interactive charts.",
+  "requestFramePermissions": []
+}

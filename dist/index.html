@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>FundUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              card: {
+                DEFAULT: "hsl(var(--card))",
+                foreground: "hsl(var(--card-foreground))",
+              },
+              trade: {
+                up: "#2DBD85", // Binance/OKX Green
+                down: "#F6465D", // Binance/OKX Red
+              }
+            },
+            animation: {
+              'slide-up': 'slide-up 0.3s ease-out',
+              'fade-in': 'fade-in 0.2s ease-out',
+            },
+            keyframes: {
+              'slide-up': {
+                '0%': { transform: 'translateY(100%)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              'fade-in': {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --foreground: 222.2 84% 4.9%;
+        --card: 0 0% 98%;
+        --card-foreground: 222.2 84% 4.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222.2 84% 4.9%;
+        --primary: 221.2 83.2% 53.3%; /* Blue */
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96.1%;
+        --secondary-foreground: 222.2 47.4% 11.2%;
+        --muted: 210 40% 96.1%;
+        --muted-foreground: 215.4 16.3% 46.9%;
+        --accent: 210 40% 96.1%;
+        --accent-foreground: 222.2 47.4% 11.2%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 214.3 31.8% 91.4%;
+        --input: 214.3 31.8% 91.4%;
+        --ring: 221.2 83.2% 53.3%;
+        --radius: 0.5rem;
+      }
+      /* Light theme: text color #020817 */
+      html.light {
+        --foreground: 223 9% 5%;
+        --card-foreground: 223 9% 5%;
+        --popover-foreground: 223 9% 5%;
+        --secondary-foreground: 223 9% 5%;
+        --accent-foreground: 223 9% 5%;
+      }
+      
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Tabular numbers for consistent digit spacing */
+      .tabular-nums {
+        font-feature-settings: "tnum";
+        font-variant-numeric: tabular-nums;
+      }
+  
+      .dark {
+        --background: 222 23% 14%;
+        --foreground: 210 40% 98%;
+        --card: 224 71% 8%;
+        --card-foreground: 210 40% 98%;
+        --popover: 222 23% 14%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 217.2 91.2% 59.8%;
+        --primary-foreground: 222.2 47.4% 11.2%;
+        --secondary: 217.2 32.6% 17.5%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 217.2 32.6% 17.5%;
+        --muted-foreground: 215 20.2% 65.1%;
+        --accent: 217.2 32.6% 17.5%;
+        --accent-foreground: 210 40% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 217.2 32.6% 17.5%;
+        --input: 217.2 32.6% 17.5%;
+        --ring: 212.7 26.8% 83.9%;
+      }
+
+      /* Light theme: gradient background, no image */
+      html.light body {
+        background: linear-gradient(45deg, #BFD1F8 0%, rgba(227,245,253,0) 100%);
+        background-color: #E3F5FD;
+      }
+      /* Panel/card background: white in light, #020817 in dark */
+      .bg-panel {
+        background-color: #FFFFFF;
+      }
+      .dark .bg-panel {
+        background-color: #020817;
+      }
+      .bg-panel-alt {
+        background-color: #FFFFFF;
+      }
+      .dark .bg-panel-alt {
+        background-color: #0E111E;
+      }
+      /* Ring/border for avatar etc: light=white, dark=#020817 */
+      .ring-panel {
+        --tw-ring-color: #FFFFFF;
+      }
+      .dark .ring-panel {
+        --tw-ring-color: #020817;
+      }
+      .border-panel {
+        border-color: #FFFFFF;
+      }
+      .dark .border-panel {
+        border-color: #020817;
+      }
+      /* Main layout transparent in light so body bg image shows */
+      html.light .main-layout-bg {
+        background: transparent !important;
+      }
+      html.light .lightBtn {
+        background: #FFFFFF !important;
+      }
+
+      html.light lightBtnText {
+        color: #FFFFFF !important;
+      }
+      
+      /* Hide scrollbar for clean UI */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      
+      /* React Modal Sheet Customization */
+      .react-modal-sheet-backdrop {
+        background-color: rgba(0, 0, 0, 0.4) !important;
+      }
+      .react-modal-sheet-container {
+        border-top-left-radius: 16px !important;
+        border-top-right-radius: 16px !important;
+        background-color: hsl(var(--background)) !important;
+        color: hsl(var(--foreground)) !important;
+      }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "clsx": "https://esm.sh/clsx@^2.1.1",
+    "tailwind-merge": "https://esm.sh/tailwind-merge@^3.4.0",
+    "@tanstack/react-query": "https://esm.sh/@tanstack/react-query@^5.90.12",
+    "lightweight-charts": "https://esm.sh/lightweight-charts@4.1.1",
+    "react-modal-sheet": "https://esm.sh/react-modal-sheet@^5.2.1",
+    "framer-motion": "https://esm.sh/framer-motion@^11.0.0",
+    "@tanstack/react-virtual": "https://esm.sh/@tanstack/react-virtual@^3.13.13"
+  }
+}
+</script>
+  <script type="module" crossorigin src="./assets/index-BA94BgGM.js"></script>
+</head>
+  <body class="bg-background text-foreground antialiased selection:bg-primary selection:text-white overflow-hidden">
+    <div id="root"></div>
+</body>
+</html>
