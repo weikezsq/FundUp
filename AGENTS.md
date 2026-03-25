@@ -2932,3 +2932,26 @@ function SearchInput({ onSearch }: { onSearch: (q: string) => void }) {
 5. [https://github.com/isaacs/node-lru-cache](https://github.com/isaacs/node-lru-cache)
 6. [https://vercel.com/blog/how-we-optimized-package-imports-in-next-js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js)
 7. [https://vercel.com/blog/how-we-made-the-vercel-dashboard-twice-as-fast](https://vercel.com/blog/how-we-made-the-vercel-dashboard-twice-as-fast)
+
+---
+
+## Cursor Cloud specific instructions
+
+### Project overview
+
+**FundUp (nova-exchange)** is a mobile-first stock/crypto trading platform frontend (React 19 + Vite 6 + TypeScript). It is a client-side SPA with no backend code in this repo. The remote API at `https://stock-api.pypy.app` handles auth, trading, market data, etc.
+
+### Dev server
+
+- `npm run dev` starts Vite on **port 5200** (bound to `0.0.0.0`).
+- `npm run build` produces a production build in `dist/`.
+- There is no ESLint config or test framework configured in this repo.
+
+### Key caveats
+
+- **No lint or test commands**: The project has no `.eslintrc`, `eslint.config.*`, or test files. `npm run dev` and `npm run build` are the primary validation commands.
+- **TypeScript has pre-existing errors**: `npx tsc --noEmit` reports ~4 type errors (e.g., `attributionLogo` in chart options, missing fields in `ApplyLeverageRequest`, missing `cn` import). These are pre-existing and do not block the Vite build.
+- **Tailwind CSS via CDN**: Tailwind is loaded from `cdn.tailwindcss.com` in `index.html`, not via PostCSS/build pipeline. The config is inline in `index.html`.
+- **Hash router**: The app uses `HashRouter` from `react-router-dom` — all routes use `#/` prefix (e.g., `http://localhost:5200/#/markets`).
+- **Environment variables**: `.env.development` and `.env.production` both point to `https://stock-api.pypy.app`. No local backend is needed for development.
+- **Package manager**: Uses **npm** (lockfile: `package-lock.json`).
